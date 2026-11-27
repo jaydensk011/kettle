@@ -1,0 +1,286 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Space Mono', monospace;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  transition: background-color 0.3s ease;
+}
+
+/* Heat level background colors */
+body.heat-0 { background-color: #2ecc71; }
+body.heat-1 { background-color: #f1c40f; }
+body.heat-2 { background-color: #e74c3c; }
+body.heat-3 { background-color: #2c3e50; }
+
+.game-container {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background-color: #ffffff;
+  border: 4px solid #111111;
+  box-shadow: 8px 8px 0px #111111;
+  padding: 24px;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 20px;
+  font-size: 28px;
+  letter-spacing: 4px;
+  color: #111111;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #111111;
+  color: #ffffff;
+  padding: 12px 14px;
+  font-size: 11px;
+}
+
+/* Smooth Timer Bar */
+.timer-bar-container {
+  width: 100%;
+  height: 12px;
+  background-color: #222222;
+  border-left: 4px solid #111111;
+  border-right: 4px solid #111111;
+  border-bottom: 4px solid #111111;
+  overflow: hidden;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  width: 100%;
+  background-color: #2ecc71;
+  transition: width 0.1s linear, background-color 0.3s ease;
+}
+
+body.heat-0 .timer-bar-fill { background-color: #2ecc71; }
+body.heat-1 .timer-bar-fill { background-color: #f1c40f; }
+body.heat-2 .timer-bar-fill { background-color: #e74c3c; }
+body.heat-3 .timer-bar-fill { background-color: #95a5a6; }
+
+/* Pixel Kettle Sprite */
+.kettle-stage {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.kettle-sprite {
+  width: 64px;
+  height: 56px;
+  background-color: #2ecc71;
+  border: 4px solid #111111;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.kettle-sprite::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 8px;
+  width: 40px;
+  height: 10px;
+  border: 4px solid #111111;
+  border-bottom: none;
+}
+
+.kettle-sprite::after {
+  content: "";
+  position: absolute;
+  right: -16px;
+  top: 12px;
+  width: 12px;
+  height: 16px;
+  background-color: inherit;
+  border: 4px solid #111111;
+  border-left: none;
+}
+
+body.heat-0 .kettle-sprite { background-color: #2ecc71; }
+body.heat-1 .kettle-sprite { background-color: #f1c40f; animation: shake 0.6s infinite; }
+body.heat-2 .kettle-sprite { background-color: #e74c3c; animation: shake 0.25s infinite; }
+body.heat-3 .kettle-sprite { background-color: #555555; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.question-text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #111111;
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 12px;
+}
+
+.feedback-text {
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 24px;
+  margin: 0 0 18px;
+}
+
+.answer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#answer-input {
+  width: 100%;
+  padding: 16px;
+  font-size: 12px;
+  text-align: center;
+  border: 4px solid #111111;
+  outline: none;
+}
+
+#answer-input:focus {
+  background-color: #f9f9f9;
+}
+
+#pour-btn {
+  width: 100%;
+  padding: 18px;
+  font-size: 13px;
+  background-color: #111111;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+}
+
+#pour-btn:hover {
+  background-color: #333333;
+}
+
+#pour-btn:disabled {
+  background-color: #777777;
+  cursor: not-allowed;
+}
+
+.share-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  font-size: 12px;
+  background-color: #ffffff;
+  color: #111111;
+  border: 4px solid #111111;
+  cursor: pointer;
+}
+
+.share-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.help-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+  background-color: #ffffff;
+  color: #111111;
+  border: 3px solid #111111;
+  box-shadow: 3px 3px 0px #111111;
+  cursor: pointer;
+}
+
+.help-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.rules-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.55);
+  z-index: 999;
+}
+
+.rules-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, 88vw);
+  z-index: 1000;
+  text-align: left;
+  background-color: #fafafa;
+  border: 3px solid #111111;
+  box-shadow: 6px 6px 0px #111111;
+  padding: 20px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #111111;
+}
+
+.close-rules-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #111111;
+  color: #ffffff;
+  border: none;
+  font-weight: bold;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.rules-box p {
+  margin: 0 0 8px;
+}
+
+.rules-box p:last-child {
+  margin-bottom: 0;
+}
+
+.start-tagline {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #111111;
+  margin: 0 0 20px;
+}
+
+.play-btn {
+  width: 100%;
+  padding: 18px;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  background-color: #111111;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+}
+
+.play-btn:hover {
+  background-color: #333333;
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KETTLE</title>
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="heat-0">
+  <div id="rules-overlay" class="rules-overlay" style="display: none;">
+    <div id="rules-box" class="rules-box">
+      <button type="button" id="close-rules-btn" class="close-rules-btn" aria-label="Close rules">X</button>
+      <p><strong>HOW TO PLAY</strong></p>
+      <p>Answer 5 numeric questions before the kettle hits <strong>SCORCHED</strong>.</p>
+      <p>Going over raises heat (+1). Staying under and close cools/holds heat, while timers get shorter as heat rises.</p>
+    </div>
+  </div>
+
+  <div class="game-container">
+    <button type="button" id="help-btn" class="help-btn" aria-label="How to play" aria-expanded="false">?</button>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="start-screen">
+      <h1 class="title">KETTLE</h1>
+      <div class="kettle-stage">
+        <div class="kettle-sprite"></div>
+      </div>
+      <p class="start-tagline">5 numeric questions. Don't overcook it.</p>
+      <button type="button" id="play-btn" class="play-btn">PLAY</button>
+    </div>
+
+    <!-- Active Game Screen (hidden until PLAY is clicked) -->
+    <div id="game-screen" style="display: none;">
+      <h1 class="title">KETTLE</h1>
+      <div class="status-bar">
+        <span id="question-counter">Q 1/5</span>
+        <span id="heat-label">COOL</span>
+      </div>
+
+      <div class="timer-bar-container">
+        <div id="timer-bar-fill" class="timer-bar-fill"></div>
+      </div>
+
+      <div class="kettle-stage">
+        <div id="kettle-sprite" class="kettle-sprite"></div>
+      </div>
+
+      <p id="question-text" class="question-text">Loading...</p>
+      <p id="feedback-text" class="feedback-text"></p>
+      <button type="button" id="share-btn" class="share-btn" style="display: none;">
+        SHARE RESULT
+      </button>
+
+      <form id="answer-form" class="answer-form">
+        <input
+          type="number"
+          id="answer-input"
+          placeholder="Enter number..."
+          required
+          autocomplete="off"
+        />
+        <button type="submit" id="pour-btn">POUR</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
